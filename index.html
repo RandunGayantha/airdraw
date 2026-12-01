@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="Draw in the air with your webcam and hand gestures." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>AirDraw</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        AirDraw
+      </div>
+      <div class="status">
+        <span id="mode-badge" class="badge" data-mode="none">No hand</span>
+        <span id="fps" class="fps" title="Hand detection frames per second">-- FPS</span>
+      </div>
+      <button id="legend-toggle" class="btn btn-ghost" aria-expanded="true" aria-controls="legend">
+        Gestures
+      </button>
+    </header>
+
+    <main class="stage-wrap" id="stage-wrap">
+      <div class="stage" id="stage" data-bg="transparent">
+        <!-- Everything inside .mirror is flipped horizontally so it feels like a mirror. -->
+        <div class="mirror">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="dark-bg" aria-hidden="true"></div>
+          <canvas id="draw-canvas"></canvas>
+          <canvas id="overlay-canvas"></canvas>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loading-text">Starting...</p>
+        </div>
+
+        <div class="error-card hidden" id="error" role="alert">
+          <h2 id="error-title">Camera unavailable</h2>
+          <p id="error-message"></p>
+          <button id="error-retry" class="btn btn-primary">Try again</button>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="legend" id="legend" aria-label="Gesture guide">
+        <h2>Gestures</h2>
+        <ul>
+          <li data-mode="draw"><span class="g-icon">☝️</span><div><b>Draw</b><small>Index finger up</small></div></li>
+          <li data-mode="move"><span class="g-icon">✌️</span><div><b>Move</b><small>Index + middle up</small></div></li>
+          <li data-mode="erase"><span class="g-icon">🖐️</span><div><b>Erase</b><small>Open palm</small></div></li>
+          <li data-mode="clear"><span class="g-icon">✊</span><div><b>Clear</b><small>Hold a fist for 1s</small></div></li>
+        </ul>
+        <p class="legend-tip">Tip: keep your hand 40-80 cm from the camera in good light.</p>
+      </aside>
+    </main>
+
+    <footer class="toolbar" aria-label="Drawing tools">
+      <div class="tool-group swatches" role="radiogroup" aria-label="Brush color" id="swatches"></div>
+
+      <label class="tool-group size">
+        <span class="size-preview" id="size-preview" aria-hidden="true"></span>
+        <input type="range" id="size" min="2" max="40" value="8" aria-label="Brush size" />
+        <span class="size-value" id="size-value">8</span>
+      </label>
+
+      <div class="tool-group actions">
+        <button id="undo" class="btn" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="clear" class="btn" title="Clear canvas">Clear</button>
+        <button id="save" class="btn btn-primary" title="Save as PNG">Save</button>
+      </div>
+
+      <div class="tool-group bg-toggle" role="radiogroup" aria-label="Background">
+        <button class="seg active" data-bg="transparent" role="radio" aria-checked="true">Transparent</button>
+        <button class="seg" data-bg="dark" role="radio" aria-checked="false">Dark</button>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

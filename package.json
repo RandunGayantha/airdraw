@@ -1,0 +1,20 @@
+{
+  "name": "airdraw",
+  "version": "1.0.0",
+  "description": "Draw in the air with your webcam and hand gestures. 100% in-browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/setup-assets.mjs",
+    "setup-assets": "node scripts/setup-assets.mjs",
+    "dev": "vite",
+    "build": "node scripts/setup-assets.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
